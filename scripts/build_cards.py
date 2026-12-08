@@ -341,7 +341,7 @@ def typing(x, y, size, roles, slot=3.4):
 def hero():
     H = 430
     adefs, aur = aurora(W, H, "h", 1.0)
-    n1, n2 = (50, 170), (50, 250)
+    n1, n2 = (50, 196), (50, 276)
     name_defs = (
         '<clipPath id="nameclip">'
         + text(*n1, "Navyansh", 80, GOLD, 700) + text(*n2, "Kothari", 80, GOLD, 700)
@@ -352,20 +352,11 @@ def hero():
     name = (
         f'<g style="{anim("up", .9, .25)}">{text(*n1, "Navyansh", 80, GOLD, 700)}</g>'
         f'<g style="{anim("up", .9, .45)}">{text(*n2, "Kothari", 80, GOLD, 700)}</g>'
-        f'<g clip-path="url(#nameclip)"><rect x="0" y="80" width="120" height="200" fill="url(#nameshine)" '
+        f'<g clip-path="url(#nameclip)"><rect x="0" y="106" width="120" height="200" fill="url(#nameshine)" '
         f'transform="skewX(-20)" style="{anim("shine", 6.5, 2.2, "ease-in-out", "infinite")}"/></g>'
     )
-    hello = f'<g style="{anim("fade", .8, .05)}">{text(52, 86, "hey, I am", 26, MUTED)}</g>'
-    tdefs, roles = typing(52, 312, 27, ROLES)
-    label = "BUILDING"
-    status = (
-        f'<g style="{anim("fade", .8, 1.2)}">'
-        f'<circle cx="59" cy="368" r="6" fill="{GREEN}"/>'
-        f'<circle cx="59" cy="368" r="6" fill="none" stroke="{GREEN}" stroke-width="2" class="fb" style="{anim("ring", 2, 1.2, "ease-out", "infinite")}"/>'
-        + text(76, 374, label, 18, GREEN, mono=True)
-        + text(76 + tw(label, 18, mono=True) + 12, 374, "DialSonic, AI phone agents", 18, MUTED, mono=True)
-        + "</g>"
-    )
+    hello = f'<g style="{anim("fade", .8, .05)}">{text(52, 112, "hey, I am", 26, MUTED)}</g>'
+    tdefs, roles = typing(52, 340, 27, ROLES)
     px, py, pw, ph = 548, 44, 214, 282
     pdefs, photo = image(px, py, pw, ph, SRC / "photo.jpg", rx=22, cid="photo")
     glow = f'<radialGradient id="pg"><stop offset="0" stop-color="{GOLD}" stop-opacity=".35"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
@@ -383,7 +374,7 @@ def hero():
         + stroke_icon("arrow", pcx + pill_w / 2 - 34, 359, 20, GOLD)
         + "</g>"
     )
-    cdefs, frame = card_frame(W, H, "hc", aur + hello + name + roles + status + photo_g + pill, rx=26, bg=BG)
+    cdefs, frame = card_frame(W, H, "hc", aur + hello + name + roles + photo_g + pill, rx=26, bg=BG)
     return svg(W, H, frame, "Navyansh Kothari: AI/ML Engineer, Gen AI, IEEE researcher, app developer",
                defs=adefs + name_defs + tdefs + pdefs + glow + cdefs)
 
